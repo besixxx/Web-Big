@@ -1,0 +1,283 @@
+/* style.css - Full Version (USA Red & Blue Theme) */
+
+:root {
+    --us-blue: #002366; /* Navy Blue สีน้ำเงินเข้ม */
+    --us-red: #bf0a30;  /* Old Glory Red สีแดงธงชาติ */
+    --us-white: #ffffff;
+    --light-bg: #f8f9fa;
+    --shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Sarabun', sans-serif;
+    background-color: var(--light-bg);
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* --- Navigation Bar --- */
+header {
+    background-color: var(--us-white);
+    padding: 12px 0;
+    border-bottom: 4px solid var(--us-red); /* เปลี่ยนแถบด้านบนเป็นสีแดงเพื่อความโดดเด่น */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: var(--us-blue);
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.stars {
+    color: var(--us-red);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--us-blue);
+    margin-left: 25px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--us-red);
+}
+
+/* ปุ่ม Join Event ใน Nav */
+.btn-cta {
+    background-color: var(--us-red) !important;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn-cta:hover {
+    background-color: var(--us-blue) !important;
+    transform: scale(1.05);
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+}
+
+.banner-image {
+    width: 100%;
+    height: 100%;
+}
+
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0.9) 30%, transparent);
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    z-index: 2;
+    max-width: 650px;
+}
+
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.8rem;
+    margin: 0;
+    color: var(--us-blue);
+    line-height: 1.1;
+}
+
+.sub-title {
+    font-style: italic;
+    color: var(--us-red);
+    font-size: 1.3rem;
+    margin: 15px 0;
+}
+
+.divider {
+    width: 100px;
+    height: 4px;
+    background-color: var(--us-red); /* เปลี่ยนเส้นคั่นเป็นสีแดง */
+    margin: 25px 0;
+}
+
+/* --- ปุ่มกดหลักในหน้าแรก (Main Action) --- */
+.btn-main-action {
+    display: inline-block;
+    padding: 16px 40px;
+    background-color: var(--us-red);
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(191, 10, 48, 0.3);
+    transition: 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 2px solid var(--us-red);
+}
+
+.btn-main-action:hover {
+    background-color: var(--us-blue);
+    border-color: var(--us-blue);
+    transform: translateY(-5px);
+    color: white;
+}
+
+/* --- Main Content (Grid ข้อมูล) --- */
+.main-content {
+    max-width: 1200px;
+    margin: -80px auto 80px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.info-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.info-card:hover { transform: translateY(-10px); }
+
+/* หัวข้อในการ์ดเป็นสีแดง */
+.info-card h3 {
+    color: var(--us-red);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.info-card.highlighted {
+    background-color: var(--us-blue);
+    color: white;
+}
+
+.info-card.highlighted h3 { color: white; }
+
+.card-icon {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: var(--us-red);
+}
+
+.highlighted .card-icon { color: white; }
+
+/* ปุ่มอ่านเพิ่มเติมในการ์ด */
+.btn-read {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 25px;
+    background-color: var(--us-red);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-read:hover {
+    background-color: var(--us-blue);
+    transform: scale(1.05);
+}
+
+.btn-read.outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+/* --- Video Container --- */
+.video-container {
+    max-width: 900px;
+    margin: 40px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    background: #000;
+}
+
+/* --- Footer Area --- */
+footer {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #fff;
+    color: #888;
+    position: relative;
+    border-top: 1px solid #eee;
+}
+
+.footer-strip {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 8px;
+    background: repeating-linear-gradient(45deg, var(--us-blue), var(--us-blue) 20px, var(--us-red) 20px, var(--us-red) 40px);
+}
+
+/* --- Animations --- */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s ease-out;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title { font-size: 2.5rem; }
+    .hero { height: 500px; }
+    .main-content { margin-top: -50px; }
+}

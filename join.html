@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Event | ลงทะเบียนร่วมงานวันชาติ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* สไตล์เพิ่มเติมสำหรับฟอร์มเพื่อให้ดูสวยงามขึ้น */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--us-blue);
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Sarabun', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="stars">★</span> JOIN THE CELEBRATION <span class="stars">★</span>
+            </div>
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="history.html">HISTORY</a>
+                <a href="traditions.html">TRADITIONS</a>
+                <a href="join.html" style="color: var(--us-red);">JOIN EVENT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content" style="margin-top: 50px; text-align: center;">
+        <div style="background: white; padding: 50px; border-radius: 15px; box-shadow: var(--shadow); max-width: 600px; margin: 0 auto;">
+            <h2 style="color: var(--us-blue); font-family: 'Montserrat', sans-serif; font-size: 2rem;">ลงทะเบียนร่วมงาน 4th of July</h2>
+            <p style="margin-bottom: 30px;">รับแผนที่จุดชมพลุและตารางขบวนพาเหรดส่งตรงถึงอีเมลคุณ</p>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล</label>
+                    <input type="text" id="fullname" placeholder="กรุณากรอกชื่อของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <label>อีเมล</label>
+                    <input type="email" id="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>สถานที่ที่คุณจะไปร่วมงาน</label>
+                    <select id="location" required>
+                        <option value="">-- โปรดเลือกสถานที่ --</option>
+                        <option value="Washington D.C.">Washington D.C.</option>
+                        <option value="New York City">New York City</option>
+                        <option value="Philadelphia">Philadelphia</option>
+                        <option value="Online Celebration">ชมผ่านออนไลน์</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-main-action" style="cursor: pointer; border: none; width: 100%; margin-top: 20px;">
+                    ส่งข้อมูลลงทะเบียน
+                </button>
+            </form>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <a href="index.html" style="color: var(--us-blue); text-decoration: none; font-weight: bold;">← กลับสู่หน้าหลัก</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-strip"></div>
+        <p>&copy; 2026 United States Independence Day Project</p>
+    </footer>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            // ป้องกันไม่ให้หน้าเว็บรีโหลดเมื่อกดส่ง
+            event.preventDefault();
+
+            // ดึงค่าจากฟอร์ม
+            const name = document.getElementById('fullname').value;
+            const location = document.getElementById('location').value;
+
+            // แสดง Popup แจ้งเตือน (ใช้คำสั่ง alert แบบง่ายแต่ได้ผล)
+            alert('ยินดีด้วยคุณ ' + name + '!\n\nคุณได้ลงทะเบียนร่วมงานที่ ' + location + ' สำเร็จแล้ว\nเราจะส่งตารางกิจกรรมให้คุณทางอีเมลเร็วๆ นี้');
+
+            // ล้างข้อมูลในฟอร์มหลังจากลงทะเบียนเสร็จ
+            this.reset();
+        });
+    </script>
+</body>
+</html>
